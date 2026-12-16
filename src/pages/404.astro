@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página não encontrada - Ágil Acessibilidade"
+  description="A página solicitada não foi encontrada."
+>
+  <section class="not-found">
+    <h1>Página não encontrada</h1>
+    <p>O endereço acessado não existe ou foi movido.</p>
+    <div class="not-found-actions">
+      <a href="/" class="btn-primary">Ir para a página inicial</a>
+      <a href="/blog/" class="btn-secondary">Ver artigos do Blog</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 90px 20px;
+    text-align: center;
+  }
+
+  .not-found h1 {
+    font-size: 36px;
+    margin-bottom: 14px;
+  }
+
+  .not-found p {
+    margin-bottom: 28px;
+  }
+
+  .not-found-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .btn-primary {
+    background-color: var(--theme-palette-color-1);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--theme-palette-color-2);
+    color: #ffffff;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--theme-palette-color-1);
+    color: var(--theme-palette-color-1);
+  }
+</style>

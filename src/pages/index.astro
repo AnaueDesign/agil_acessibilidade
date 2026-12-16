@@ -1,0 +1,1002 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const servicesRow1 = [
+  {
+    label: 'Aeroporto',
+    viewBox: '0 0 640 512',
+    path: 'M381 114.9L186.1 41.8c-16.7-6.2-35.2-5.3-51.1 2.7L89.1 67.4C78 73 77.2 88.5 87.6 95.2l146.9 94.5L136 240 77.8 214.1c-8.7-3.9-18.8-3.7-27.3 .6L18.3 230.8c-9.3 4.7-11.8 16.8-5 24.7l73.1 85.3c6.1 7.1 15 11.2 24.3 11.2H248.4c5 0 9.9-1.2 14.3-3.4L535.6 212.2c46.5-23.3 82.5-63.3 100.8-112C645.9 75 627.2 48 600.2 48H542.8c-20.2 0-40.2 4.8-58.2 14L381 114.9zM0 480c0 17.7 14.3 32 32 32H608c17.7 0 32-14.3 32-32s-14.3-32-32-32H32c-17.7 0-32 14.3-32 32z',
+  },
+  {
+    label: 'Evento',
+    viewBox: '0 0 384 512',
+    path: 'M256 64A64 64 0 1 0 128 64a64 64 0 1 0 128 0zM152.9 169.3c-23.7-8.4-44.5-24.3-58.8-45.8L74.6 94.2C64.8 79.5 45 75.6 30.2 85.4s-18.7 29.7-8.9 44.4L40.9 159c18.1 27.1 42.8 48.4 71.1 62.4V480c0 17.7 14.3 32 32 32s32-14.3 32-32V384h32v96c0 17.7 14.3 32 32 32s32-14.3 32-32V221.6c29.1-14.2 54.4-36.2 72.7-64.2l18.2-27.9c9.6-14.8 5.4-34.6-9.4-44.3s-34.6-5.5-44.3 9.4L291 122.4c-21.8 33.4-58.9 53.6-98.8 53.6c-12.6 0-24.9-2-36.6-5.8c-.9-.3-1.8-.7-2.7-.9z',
+  },
+  {
+    label: 'Translado',
+    viewBox: '0 0 512 512',
+    path: 'M249.4 25.4c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3L269.3 96 416 96c53 0 96 43 96 96v32c0 17.7-14.3 32-32 32s-32-14.3-32-32V192c0-17.7-14.3-32-32-32l-146.7 0 25.4 25.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0l-80-80c-12.5-12.5-12.5-32.8 0-45.3l80-80zm13.3 256l80 80c12.5 12.5 12.5 32.8 0 45.3l-80 80c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 416 96 416c-17.7 0-32 14.3-32 32v32c0 17.7-14.3 32-32 32s-32-14.3-32-32V448c0-53 43-96 96-96l146.7 0-25.4-25.4c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0zM384 384a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM64 192A64 64 0 1 1 64 64a64 64 0 1 1 0 128z',
+  },
+  {
+    label: 'Viagens',
+    viewBox: '0 0 576 512',
+    path: 'M408 120c0 54.6-73.1 151.9-105.2 192c-7.7 9.6-22 9.6-29.6 0C241.1 271.9 168 174.6 168 120C168 53.7 221.7 0 288 0s120 53.7 120 120zm8 80.4c3.5-6.9 6.7-13.8 9.6-20.6c.5-1.2 1-2.5 1.5-3.7l116-46.4C558.9 123.4 576 135 576 152V422.8c0 9.8-6 18.6-15.1 22.3L416 503V200.4zM137.6 138.3c2.4 14.1 7.2 28.3 12.8 41.5c2.9 6.8 6.1 13.7 9.6 20.6V451.8L32.9 502.7C17.1 509 0 497.4 0 480.4V209.6c0-9.8 6-18.6 15.1-22.3l122.6-49zM327.8 332c13.9-17.4 35.7-45.7 56.2-77V504.3L192 449.4V255c20.5 31.3 42.3 59.6 56.2 77c20.5 25.6 59.1 25.6 79.6 0zM288 152a40 40 0 1 0 0-80 40 40 0 1 0 0 80z',
+  },
+];
+
+const servicesRow2 = [
+  {
+    label: 'Consulta',
+    viewBox: '0 0 576 512',
+    path: 'M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V428.7c-2.7 1.1-5.4 2-8.2 2.7l-60.1 15c-3 .7-6 1.2-9 1.4c-.9 .1-1.8 .2-2.7 .2H240c-6.1 0-11.6-3.4-14.3-8.8l-8.8-17.7c-1.7-3.4-5.1-5.5-8.8-5.5s-7.2 2.1-8.8 5.5l-8.8 17.7c-2.9 5.9-9.2 9.4-15.7 8.8s-12.1-5.1-13.9-11.3L144 381l-9.8 32.8c-6.1 20.3-24.8 34.2-46 34.2H80c-8.8 0-16-7.2-16-16s7.2-16 16-16h8.2c7.1 0 13.3-4.6 15.3-11.4l14.9-49.5c3.4-11.3 13.8-19.1 25.6-19.1s22.2 7.8 25.6 19.1l11.6 38.6c7.4-6.2 16.8-9.7 26.8-9.7c15.9 0 30.4 9 37.5 23.2l4.4 8.8h8.9c-3.1-8.8-3.7-18.4-1.4-27.8l15-60.1c2.8-11.3 8.6-21.5 16.8-29.7L384 203.6V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM549.8 139.7c-15.6-15.6-40.9-15.6-56.6 0l-29.4 29.4 71 71 29.4-29.4c15.6-15.6 15.6-40.9 0-56.6l-14.4-14.4zM311.9 321c-4.1 4.1-7 9.2-8.4 14.9l-15 60.1c-1.4 5.5 .2 11.2 4.2 15.2s9.7 5.6 15.2 4.2l60.1-15c5.6-1.4 10.8-4.3 14.9-8.4L512.1 262.7l-71-71L311.9 321z',
+  },
+  {
+    label: 'Emergência',
+    viewBox: '0 0 640 512',
+    path: 'M483.2 9.6L524 64h92c13.3 0 24 10.7 24 24s-10.7 24-24 24H512c-7.6 0-14.7-3.6-19.2-9.6L468.7 70.3l-47 99.9c-3.7 7.8-11.3 13.1-19.9 13.7s-16.9-3.4-21.7-10.6L339.2 112H216c-13.3 0-24-10.7-24-24s10.7-24 24-24H352c8 0 15.5 4 20 10.7l24.4 36.6 45.9-97.5C445.9 6.2 453.2 1 461.6 .1s16.6 2.7 21.6 9.5zM320 160h12.7l20.7 31.1c11.2 16.8 30.6 26.3 50.7 24.8s37.9-13.7 46.5-32L461.9 160H544c53 0 96 43 96 96V480c0 17.7-14.3 32-32 32s-32-14.3-32-32V448H352 320 64v32c0 17.7-14.3 32-32 32s-32-14.3-32-32V96C0 78.3 14.3 64 32 64s32 14.3 32 32V352H288V192c0-17.7 14.3-32 32-32zm-144 0a80 80 0 1 1 0 160 80 80 0 1 1 0-160z',
+  },
+  {
+    label: 'Hospital',
+    viewBox: '0 0 640 512',
+    path: 'M192 48c0-26.5 21.5-48 48-48H400c26.5 0 48 21.5 48 48V512H368V432c0-26.5-21.5-48-48-48s-48 21.5-48 48v80H192V48zM48 96H160V512H48c-26.5 0-48-21.5-48-48V320H80c8.8 0 16-7.2 16-16s-7.2-16-16-16H0V224H80c8.8 0 16-7.2 16-16s-7.2-16-16-16H0V144c0-26.5 21.5-48 48-48zm544 0c26.5 0 48 21.5 48 48v48H560c-8.8 0-16 7.2-16 16s7.2 16 16 16h80v64H560c-8.8 0-16 7.2-16 16s7.2 16 16 16h80V464c0 26.5-21.5 48-48 48H480V96H592zM312 64c-8.8 0-16 7.2-16 16v24H272c-8.8 0-16 7.2-16 16v16c0 8.8 7.2 16 16 16h24v24c0 8.8 7.2 16 16 16h16c8.8 0 16-7.2 16-16V152h24c8.8 0 16-7.2 16-16V120c0-8.8-7.2-16-16-16H344V80c0-8.8-7.2-16-16-16H312z',
+  },
+  {
+    label: 'Outros',
+    viewBox: '0 0 512 512',
+    path: 'M323.8 34.8c-38.2-10.9-78.1 11.2-89 49.4l-5.7 20c-3.7 13-10.4 25-19.5 35l-51.3 56.4c-8.9 9.8-8.2 25 1.6 33.9s25 8.2 33.9-1.6l51.3-56.4c14.1-15.5 24.4-34 30.1-54.1l5.7-20c3.6-12.7 16.9-20.1 29.7-16.5s20.1 16.9 16.5 29.7l-5.7 20c-5.7 19.9-14.7 38.7-26.6 55.5c-5.2 7.3-5.8 16.9-1.7 24.9s12.3 13 21.3 13L448 224c8.8 0 16 7.2 16 16c0 6.8-4.3 12.7-10.4 15c-7.4 2.8-13 9-14.9 16.7s.1 15.8 5.3 21.7c2.5 2.8 4 6.5 4 10.6c0 7.8-5.6 14.3-13 15.7c-8.2 1.6-15.1 7.3-18 15.2s-1.6 16.7 3.6 23.3c2.1 2.7 3.4 6.1 3.4 9.9c0 6.7-4.2 12.6-10.2 14.9c-11.5 4.5-17.7 16.9-14.4 28.8c.4 1.3 .6 2.8 .6 4.3c0 8.8-7.2 16-16 16H286.5c-12.6 0-25-3.7-35.5-10.7l-61.7-41.1c-11-7.4-25.9-4.4-33.3 6.7s-4.4 25.9 6.7 33.3l61.7 41.1c18.4 12.3 40 18.8 62.1 18.8H384c34.7 0 62.9-27.6 64-62c14.6-11.7 24-29.7 24-50c0-4.5-.5-8.8-1.3-13c15.4-11.7 25.3-30.2 25.3-51c0-6.5-1-12.8-2.8-18.7C504.8 273.7 512 257.7 512 240c0-35.3-28.6-64-64-64l-92.3 0c4.7-10.4 8.7-21.2 11.8-32.2l5.7-20c10.9-38.2-11.2-78.1-49.4-89zM32 192c-17.7 0-32 14.3-32 32V448c0 17.7 14.3 32 32 32H96c17.7 0 32-14.3 32-32V224c0-17.7-14.3-32-32-32H32z',
+  },
+];
+
+const homeSchema = [
+  {
+    '@type': 'WebPage',
+    '@id': 'https://agilacessibilidade.com.br/#webpage',
+    url: 'https://agilacessibilidade.com.br/',
+    name: 'Transporte para cadeirantes - Ágil Acessibilidade',
+    about: { '@id': 'https://agilacessibilidade.com.br/#organization' },
+    isPartOf: { '@id': 'https://agilacessibilidade.com.br/#website' },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: 'https://agilacessibilidade.com.br/images/agil-acessibilidade-para-cadeirantes.webp',
+    },
+    inLanguage: 'pt-BR',
+  },
+];
+---
+
+<BaseLayout
+  title="Transporte para cadeirantes - Ágil Acessibilidade"
+  description="Transporte para cadeirantes, veículo acessível adaptado para pessoas com mobilidade reduzida e acompanhante. Profissional experiente."
+  canonical="https://agilacessibilidade.com.br/"
+  ogTitle="Agil Acessibilidade - Transporte acessível para cadeirantes"
+  ogDescription="Agil Acessibilidade oferece transporte acessível para cadeirantes, garantindo a mobilidade em todo o estado do Ceará."
+  schemaGraph={homeSchema}
+  dataPrefix="single_page"
+  preloadHeroImage={true}
+>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-eyebrow-wrap">
+          <p class="hero-eyebrow">AGENDE AGORA</p>
+          <div class="hero-eyebrow-line"></div>
+        </div>
+
+        <h1 class="hero-title">Transporte acessível para cadeirantes</h1>
+        <p class="hero-subtitle">
+          Carro acessível adaptado para o transporte de cadeirantes, van adaptado para levar até quatro e Doblô adaptada para levar um.
+        </p>
+        <div class="hero-title-line"></div>
+
+        <p class="hero-phone">
+          <a href="tel:85981749951">(85) 98174-9951</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quem Somos -->
+  <section class="quem-somos-outer">
+    <div id="quem-somos" class="quem-somos-card">
+      <div class="quem-somos-grid">
+        <div class="quem-somos-text">
+          <p class="section-eyebrow">Quem Somos</p>
+          <div class="section-eyebrow-line"></div>
+
+          <h2 class="quem-somos-title">
+            Ágil Acessibilidade: Transporte Seguro e Conforto para Cadeirantes
+          </h2>
+
+          <p class="quem-somos-desc">
+            A Ágil Acessibilidade é uma empresa especializada em transporte para cadeirantes estabelecida em Fortaleza – CE, está comprometida com a inclusão e acessibilidade, oferecendo um serviço de transporte adaptado para pessoas com mobilidade reduzida.
+            <br /><br />
+            Deslocamos pessoas que podem e as que não podem sair da cadeira de rodas.
+            <br /><br />
+            Além disso, disponibilizo serviços de transporte de urgência, reconhecendo a importância de uma resposta rápida e eficiente em situações críticas. Minha equipe está treinada para lidar com emergências com profissionalismo e cuidado, garantindo que os passageiros recebam o atendimento necessário no momento certo.
+          </p>
+        </div>
+
+        <div class="quem-somos-slider">
+          <div class="slider-viewport" id="quem-somos-slider">
+            <div class="slider-track" id="slider-track">
+              <div class="slider-slide">
+                <img
+                  src="/images/agil-acessibilidade-para-cadeirantes.webp"
+                  alt="Ágil Acessibilidade transporte adaptado para cadeirantes"
+                  width="1024"
+                  height="683"
+                />
+              </div>
+              <div class="slider-slide">
+                <img
+                  src="/images/taxi-acessivel-para-transporte-de-cadeirantes.webp"
+                  alt="Táxi acessível para transporte de cadeirantes"
+                  width="1024"
+                  height="683"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="slider-dots" role="tablist" aria-label="Galeria de fotos">
+            <button type="button" class="slider-dot is-active" data-slide="0" aria-label="Slide 1"></button>
+            <button type="button" class="slider-dot" data-slide="1" aria-label="Slide 2"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Urgência e Experiência Parallax -->
+  <section class="parallax-band parallax-urgency">
+    <div class="band-container urgency-grid">
+      <div class="urgency-left">
+        <p class="urgency-heading">
+          Mantenha nosso contato de fácil acesso para uma eventual urgência.
+          <br /><br />
+          Conte com a conveniência e praticidade da Ágil Acessibilidade.
+        </p>
+      </div>
+      <div class="urgency-right framed-white-box">
+        <p>
+          Com mais de 13 anos de experiência dedicados ao transporte para cadeirantes, estabeleci um serviço altamente especializado e confiável. Ao longo dos anos, adquiri expertise em lidar com uma ampla gama de necessidades, garantindo que cada passageiro receba o cuidado e a atenção necessários durante o trajeto.
+        </p>
+        <p>
+          Minha equipe inclui uma enfermeira qualificada, pronta para oferecer assistência adicional sempre que necessário. Essa parceria assegura que os passageiros com necessidades médicas específicas recebam o suporte adequado durante o transporte, proporcionando tranquilidade tanto para eles quanto para seus familiares.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section id="servicos" class="services-section">
+    <div class="services-header">
+      <p class="services-title">Para deslocamento no seu dia-a-dia</p>
+      <p class="services-subtitle">
+        Agende nosso serviço para seus compromissos, mantenha nosso contato de fácil acesso para uma eventual urgência, conte com a conveniência e praticidade da Ágil Acessibilidade.
+      </p>
+    </div>
+
+    <div class="services-grid-wrap">
+      <div class="services-grid">
+        {servicesRow1.map((item) => (
+          <div class="service-item">
+            <div class="service-icon-circle" aria-hidden="true">
+              <svg viewBox={item.viewBox}>
+                <path fill="currentColor" d={item.path} />
+              </svg>
+            </div>
+            <p class="service-label">{item.label}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="services-grid">
+        {servicesRow2.map((item) => (
+          <div class="service-item">
+            <div class="service-icon-circle" aria-hidden="true">
+              <svg viewBox={item.viewBox}>
+                <path fill="currentColor" d={item.path} />
+              </svg>
+            </div>
+            <p class="service-label">{item.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Aluguel de cadeiras de rodas -->
+  <section class="parallax-band parallax-wheelchair">
+    <div class="band-container wheelchair-grid">
+      <div class="wheelchair-image">
+        <img
+          src="/images/aluguel-de-cadeiras-de-rodas-agil-acessibilidade.webp"
+          alt="Aluguel de cadeiras de rodas Ágil Acessibilidade"
+          loading="lazy"
+        />
+      </div>
+      <div class="wheelchair-text framed-white-box">
+        <p>
+          Para aqueles que precisam de cadeiras de rodas temporárias, ofereço o aluguel de equipamentos de qualidade, proporcionando mobilidade e independência para aqueles que não têm acesso a esses recursos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nossa Frota -->
+  <section id="frota" class="fleet-header-band">
+    <div class="band-container fleet-header-inner">
+      <p class="fleet-title">NOSSA FROTA</p>
+      <p class="fleet-subtitle">
+        Com um compromisso contínuo com a excelência e a dedicação ao bem-estar dos passageiros, estou aqui para atender às necessidades de transporte para cadeirantes com eficiência, segurança e compaixão.
+      </p>
+    </div>
+  </section>
+
+  <section class="fleet-vehicles-band">
+    <div class="band-container fleet-grid">
+      <div class="fleet-card">
+        <div class="fleet-image-wrap">
+          <img
+            src="/images/frota-agil-acessibilidade-van-300x300.webp"
+            alt="Van acessível da Ágil Acessibilidade"
+            width="300"
+            height="300"
+            loading="lazy"
+          />
+        </div>
+        <p class="fleet-desc">
+          Nossa frota inclui veículos adaptados para transportar até 4 cadeirantes com acompanhante em uma van e 1 cadeirante com acompanhante em uma doblô, os profissionais experientes e treinados para atender às necessidades específicas desse público.
+        </p>
+      </div>
+
+      <div class="fleet-card">
+        <div class="fleet-image-wrap">
+          <img
+            src="/images/frota-agil-acessibilidade-doblo-300x300.webp"
+            alt="Doblô acessível da Ágil Acessibilidade"
+            width="300"
+            height="300"
+            loading="lazy"
+          />
+        </div>
+        <p class="fleet-desc">
+          Os veículos são adaptados para facilitar a locomoção de pessoas cadeirantes, possui rampa de entrada, cintos para garantir a segurança do passageiro, luzes laterais, trava de segurança, rádio e acomodação para acompanhante.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Área de Atuação -->
+  <section id="area-de-atuacao" class="area-header-band">
+    <div class="band-container">
+      <p class="area-title">ÁREA DE ATUAÇÃO</p>
+    </div>
+  </section>
+
+  <section class="parallax-band parallax-area">
+    <div class="band-container area-content">
+      <p class="area-text">
+        Localizada em Fortaleza – CE, a Ágil Acessibilidade atende a grande região metropolitana de Fortaleza e municípios do estado do Ceará.
+        <br /><br />
+        Havendo necessidade de deslocamento maiores entre em contato para fazermos o agendamento e a programação do transporte em questão.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero-section {
+    position: relative;
+    z-index: 2;
+    padding: 50px 0 50px 30px;
+    background-image: url('/images/transporte-acessivel-para-cadeirante-fortaleza-ceara.webp');
+    background-size: cover;
+    background-position: 100px 0px;
+    background-repeat: no-repeat;
+  }
+
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--eb-global-primary-color);
+    opacity: 0.5;
+  }
+
+  .hero-container {
+    width: 1170px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .hero-content {
+    width: 520px;
+    max-width: 100%;
+    margin-bottom: 100px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Rubik', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--eb-global-primary-color);
+    margin: 0 0 10px 0;
+  }
+
+  .hero-eyebrow-line {
+    width: 80px;
+    border-bottom: 2px solid var(--eb-global-primary-color);
+    margin-bottom: 15px;
+  }
+
+  .hero-title {
+    font-family: 'Rubik', sans-serif;
+    font-size: 62px;
+    font-weight: 500;
+    line-height: 1.1em;
+    color: #ffffff;
+    margin: 0 0 20px 0;
+  }
+
+  .hero-subtitle {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.5em;
+    color: var(--eb-global-background-color);
+    margin: 0 0 40px 0;
+  }
+
+  .hero-title-line {
+    width: 100px;
+    border-bottom: 2px solid var(--eb-global-primary-color);
+    margin-bottom: 20px;
+  }
+
+  .hero-phone {
+    font-family: 'Rubik', sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.1em;
+    margin: 0;
+  }
+
+  .hero-phone a {
+    color: var(--eb-global-background-color);
+  }
+
+  .hero-phone a:hover {
+    color: var(--eb-global-secondary-color);
+  }
+
+  /* Quem Somos */
+  .quem-somos-outer {
+    padding: 50px 20px;
+    background-color: #ffffff;
+  }
+
+  .quem-somos-card {
+    max-width: 1170px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 70px 50px;
+    box-shadow: 0 50px 150px 0 rgba(21, 13, 45, 0.1);
+  }
+
+  .quem-somos-grid {
+    display: flex;
+    align-items: center;
+  }
+
+  .quem-somos-text {
+    width: 50%;
+    padding-right: 50px;
+  }
+
+  .section-eyebrow {
+    font-family: 'Rubik', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--eb-global-secondary-color);
+    margin: 0 0 10px 0;
+  }
+
+  .section-eyebrow-line {
+    width: 80px;
+    border-bottom: 2px solid var(--eb-global-tertiary-color);
+    margin-bottom: 30px;
+  }
+
+  .quem-somos-title {
+    font-family: 'Rubik', sans-serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.1em;
+    color: var(--eb-global-primary-color);
+    margin: 0;
+    padding-bottom: 30px;
+  }
+
+  .quem-somos-desc {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.7em;
+    color: var(--eb-global-secondary-color);
+    margin: 0;
+    padding-bottom: 50px;
+  }
+
+  .quem-somos-slider {
+    width: 50%;
+  }
+
+  .slider-viewport {
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .slider-track {
+    display: flex;
+    transition: transform 0.5s ease;
+  }
+
+  .slider-slide {
+    min-width: 100%;
+  }
+
+  .slider-slide img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+  }
+
+  .slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .slider-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.25);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .slider-dot.is-active {
+    background-color: #030303;
+    transform: scale(1.15);
+  }
+
+  /* Shared Parallax Band */
+  .parallax-band {
+    position: relative;
+    z-index: 2;
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    padding: 120px 20px;
+  }
+
+  .parallax-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--eb-global-primary-color);
+    opacity: 0.75;
+  }
+
+  .band-container {
+    max-width: 1170px;
+    margin: 0 auto;
+  }
+
+  .framed-white-box {
+    padding: 15px;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    font-size: clamp(14px, 0.875rem + ((1vw - 3.2px) * 0.313), 18px);
+    line-height: 1.65;
+  }
+
+  .framed-white-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Urgency */
+  .parallax-urgency {
+    background-image: url('/images/ligar-urgente-emergente-transporte-acessivel-para-cadeirante.webp');
+  }
+
+  .urgency-grid {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .urgency-left {
+    width: 40%;
+  }
+
+  .urgency-heading {
+    font-family: 'Rubik', sans-serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.1em;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .urgency-right {
+    width: 60%;
+  }
+
+  /* Services */
+  .services-section {
+    background-color: var(--eb-global-background-color);
+    padding: 80px 20px 0 20px;
+  }
+
+  .services-header {
+    max-width: 1170px;
+    margin: 0 auto 80px auto;
+    text-align: center;
+  }
+
+  .services-title {
+    font-family: 'Rubik', sans-serif;
+    font-size: 35px;
+    font-weight: 500;
+    line-height: 1.1em;
+    color: var(--eb-global-primary-color);
+    margin: 0 0 20px 0;
+  }
+
+  .services-subtitle {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.6em;
+    color: var(--eb-global-secondary-color);
+    margin: 0;
+  }
+
+  .services-grid-wrap {
+    max-width: 1170px;
+    margin: 0 auto;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: center;
+  }
+
+  .service-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .service-icon-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    padding: 0.5em;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    background-color: var(--eb-global-secondary-color);
+    color: #ffffff;
+    transition: background-color 0.3s ease;
+    margin-bottom: 12px;
+  }
+
+  .service-icon-circle:hover {
+    background-color: var(--eb-global-primary-color);
+  }
+
+  .service-icon-circle svg {
+    width: 32px;
+    height: 32px;
+    display: block;
+  }
+
+  .service-label {
+    font-family: 'Rubik', sans-serif;
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.1em;
+    color: var(--eb-global-primary-color);
+    margin: 0 0 80px 0;
+  }
+
+  /* Wheelchair Rental */
+  .parallax-wheelchair {
+    background-image: url('/images/agil-acessibilidade-aluga-cadeira-de-rodas.webp');
+  }
+
+  .wheelchair-grid {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .wheelchair-image {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .wheelchair-image img {
+    border-radius: 8px;
+  }
+
+  .wheelchair-text {
+    width: 60%;
+  }
+
+  /* Nossa Frota */
+  .fleet-header-band {
+    background-color: var(--eb-global-primary-color);
+    padding: 50px 20px;
+    text-align: center;
+  }
+
+  .fleet-title {
+    font-family: 'Rubik', sans-serif;
+    font-size: 35px;
+    font-weight: 500;
+    line-height: 1.1em;
+    color: #ffffff;
+    margin: 0 0 20px 0;
+  }
+
+  .fleet-subtitle {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.6em;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .fleet-vehicles-band {
+    position: relative;
+    z-index: 2;
+    padding: 50px;
+  }
+
+  .fleet-vehicles-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url('/images/servico-de-taxi-acessivel.webp');
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: auto;
+    opacity: 0.25;
+  }
+
+  .fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .fleet-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fleet-image-wrap {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 30px;
+  }
+
+  .fleet-image-wrap img {
+    width: 300px;
+    height: auto;
+  }
+
+  .fleet-desc {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--eb-global-primary-color);
+    margin: 0;
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+
+  /* Área de Atuação */
+  .area-header-band {
+    background-color: var(--eb-global-secondary-color);
+    padding: 50px 20px 20px 20px;
+    text-align: center;
+  }
+
+  .area-title {
+    font-family: 'Rubik', sans-serif;
+    font-size: 35px;
+    font-weight: 500;
+    line-height: 1.1em;
+    color: #ffffff;
+    margin: 0 0 20px 0;
+  }
+
+  .parallax-area {
+    background-image: url('/images/transportamos-o-cadeirante-para-qualquer-local.webp');
+    padding: 120px 50px;
+  }
+
+  .area-text {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4em;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  /* Tablet Breakpoint */
+  @media (max-width: 1024px) {
+    .hero-section {
+      padding-top: 70px;
+    }
+
+    .hero-content {
+      margin-bottom: 0;
+    }
+
+    .hero-title {
+      font-size: 56px;
+    }
+
+    .hero-subtitle {
+      margin-bottom: 20px;
+    }
+
+    .hero-phone {
+      font-size: 56px;
+    }
+
+    .quem-somos-outer {
+      padding: 40px 20px;
+    }
+
+    .quem-somos-card {
+      padding: 50px 20px;
+    }
+
+    .quem-somos-text {
+      padding-right: 30px;
+    }
+
+    .quem-somos-title {
+      font-size: 37px;
+      padding-bottom: 8px;
+    }
+
+    .quem-somos-desc {
+      font-size: 14px;
+      padding-bottom: 35px;
+    }
+
+    .slider-slide img {
+      height: 500px;
+    }
+
+    .parallax-band {
+      background-attachment: scroll;
+    }
+
+    .urgency-heading {
+      font-size: 26px;
+    }
+
+    .services-section {
+      padding: 70px 20px 50px 20px;
+    }
+
+    .services-header {
+      margin-bottom: 30px;
+    }
+
+    .services-title {
+      font-size: 26px;
+    }
+
+    .services-subtitle {
+      font-size: 14px;
+    }
+
+    .services-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .service-label {
+      font-size: 26px;
+      margin-bottom: 30px;
+    }
+
+    .fleet-title,
+    .area-title {
+      font-size: 26px;
+    }
+
+    .fleet-subtitle {
+      font-size: 14px;
+    }
+
+    .area-text {
+      font-size: 26px;
+    }
+  }
+
+  /* Mobile Breakpoint */
+  @media (max-width: 767px) {
+    .hero-section {
+      padding: 100px 12px;
+      background-position: center center;
+    }
+
+    .hero-title {
+      font-size: 35px;
+    }
+
+    .hero-phone {
+      font-size: 28px;
+    }
+
+    .quem-somos-grid {
+      flex-direction: column;
+    }
+
+    .quem-somos-text,
+    .quem-somos-slider {
+      width: 100%;
+      padding-right: 0;
+    }
+
+    .quem-somos-text {
+      padding-bottom: 40px;
+    }
+
+    .quem-somos-title {
+      font-size: 28px;
+      padding-bottom: 20px;
+    }
+
+    .quem-somos-desc {
+      font-size: 18px;
+    }
+
+    .slider-slide img {
+      height: auto;
+      max-height: 400px;
+    }
+
+    .urgency-grid,
+    .wheelchair-grid {
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .urgency-left,
+    .urgency-right,
+    .wheelchair-image,
+    .wheelchair-text {
+      width: 100%;
+    }
+
+    .services-header {
+      margin-bottom: 40px;
+    }
+
+    .services-title {
+      font-size: 30px;
+    }
+
+    .services-subtitle {
+      font-size: 18px;
+    }
+
+    .service-item {
+      padding: 0 10px;
+    }
+
+    .service-label {
+      font-size: 20px;
+      margin-bottom: 40px;
+    }
+
+    .fleet-title,
+    .area-title {
+      font-size: 30px;
+    }
+
+    .fleet-subtitle {
+      font-size: 18px;
+    }
+
+    .fleet-vehicles-band {
+      padding: 40px 20px;
+    }
+
+    .fleet-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .parallax-area {
+      padding: 90px 15px;
+    }
+
+    .area-text {
+      font-size: 22px;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const track = document.getElementById('slider-track');
+    const dots = document.querySelectorAll('.slider-dot');
+    if (!track || dots.length === 0) return;
+
+    let current = 0;
+    const total = dots.length;
+    let timer = null;
+
+    const goTo = (index) => {
+      current = (index + total) % total;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+    };
+
+    const startAuto = () => {
+      stopAuto();
+      timer = setInterval(() => goTo(current + 1), 3000);
+    };
+
+    const stopAuto = () => {
+      if (timer) clearInterval(timer);
+    };
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        goTo(Number(dot.getAttribute('data-slide') || 0));
+        startAuto();
+      });
+    });
+
+    const sliderEl = document.getElementById('quem-somos-slider');
+    sliderEl?.addEventListener('mouseenter', stopAuto);
+    sliderEl?.addEventListener('mouseleave', startAuto);
+
+    startAuto();
+  })();
+</script>

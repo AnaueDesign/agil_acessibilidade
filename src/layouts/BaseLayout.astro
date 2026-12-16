@@ -1,0 +1,194 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  schemaGraph?: Record<string, unknown>[];
+  bodyClass?: string;
+  dataPrefix?: string;
+  preloadHeroImage?: boolean;
+}
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppWidget from '../components/WhatsAppWidget.astro';
+import '../styles/global.css';
+
+const {
+  title,
+  description,
+  canonical = new URL(Astro.url.pathname, Astro.site).toString(),
+  ogTitle = title,
+  ogDescription = description,
+  ogImage = 'https://agilacessibilidade.com.br/images/logo-agil-acessibilidade.webp',
+  ogType = 'website',
+  schemaGraph = [],
+  bodyClass = '',
+  dataPrefix = 'single_page',
+  preloadHeroImage = false,
+} = Astro.props;
+
+const baseOrganizationSchema = [
+  {
+    '@type': 'Place',
+    '@id': 'https://agilacessibilidade.com.br/#place',
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: '-3.8063273',
+      longitude: '-38.5081625',
+    },
+    hasMap: 'https://www.google.com/maps/search/?api=1&query=-3.8063273,-38.5081625',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Av. Dep. Paulino Rocha, 1001, Cajazeiras',
+      addressLocality: 'Fortaleza',
+      addressRegion: 'Ceará',
+      postalCode: '60864-903',
+      addressCountry: 'Brasil',
+    },
+  },
+  {
+    '@type': ['LocalBusiness', 'Organization'],
+    '@id': 'https://agilacessibilidade.com.br/#organization',
+    name: 'Ágil Acessibilidade',
+    url: 'https://agilacessibilidade.com.br',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Av. Dep. Paulino Rocha, 1001, Cajazeiras',
+      addressLocality: 'Fortaleza',
+      addressRegion: 'Ceará',
+      postalCode: '60864-903',
+      addressCountry: 'Brasil',
+    },
+    logo: {
+      '@type': 'ImageObject',
+      '@id': 'https://agilacessibilidade.com.br/#logo',
+      url: 'https://agilacessibilidade.com.br/images/logo-agil-acessibilidade.webp',
+      contentUrl: 'https://agilacessibilidade.com.br/images/logo-agil-acessibilidade.webp',
+      caption: 'Ágil Acessibilidade',
+      inLanguage: 'pt-BR',
+      width: '153',
+      height: '80',
+    },
+    openingHours: ['Mo,Tu,We,Th,Fr,Sa,Su 05:00-22:00'],
+    location: { '@id': 'https://agilacessibilidade.com.br/#place' },
+    image: { '@id': 'https://agilacessibilidade.com.br/#logo' },
+    telephone: '+55 85 98175-1705',
+  },
+  {
+    '@type': 'WebSite',
+    '@id': 'https://agilacessibilidade.com.br/#website',
+    url: 'https://agilacessibilidade.com.br',
+    name: 'Ágil Acessibilidade',
+    alternateName: 'Transporte para cadeirantes',
+    publisher: { '@id': 'https://agilacessibilidade.com.br/#organization' },
+    inLanguage: 'pt-BR',
+  },
+];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [...baseOrganizationSchema, ...schemaGraph],
+});
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
+
+    <!-- Google Tag Manager & Google tag (gtag.js) consent mode -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        ad_personalization: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'denied',
+        security_storage: 'denied',
+        personalization_storage: 'denied',
+        region: ['AT','BE','BG','CH','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'],
+        wait_for_update: 500
+      });
+    </script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Ágil Acessibilidade" />
+    <meta property="og:image" content={ogImage} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={jsonLd} />
+
+    <link rel="dns-prefetch" href="//www.googletagmanager.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Open+Sans:wght@300;400;500;600;700&family=Rubik:wght@400;500;700&display=swap"
+    />
+
+    {preloadHeroImage && (
+      <link
+        rel="preload"
+        as="image"
+        href="/images/transporte-acessivel-para-cadeirante-fortaleza-ceara.webp"
+        fetchpriority="high"
+      />
+    )}
+
+    <link rel="icon" href="/images/logo-agil-acessibilidade-150x80.webp" sizes="32x32" />
+    <link rel="icon" href="/images/logo-agil-acessibilidade.webp" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/images/logo-agil-acessibilidade.webp" />
+
+    <!-- Google Tag (GT-5D9Q5LS) & Google Ads conversion -->
+    <script is:inline src="https://www.googletagmanager.com/gtag/js?id=GT-5D9Q5LS" async></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('set', 'linker', { domains: ['agilacessibilidade.com.br'] });
+      gtag('js', new Date());
+      gtag('config', 'GT-5D9Q5LS');
+      gtag('event', 'conversion', { send_to: 'AW-18247563726/b5R9CJz3yMMcEM7zjv1D' });
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script is:inline>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-WDRGDJJ9');
+    </script>
+  </head>
+
+  <body class={bodyClass} data-prefix={dataPrefix} data-header="type-1" data-footer="type-1">
+    <div id="main-container">
+      <Header />
+      <main id="main">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <WhatsAppWidget />
+  </body>
+</html>

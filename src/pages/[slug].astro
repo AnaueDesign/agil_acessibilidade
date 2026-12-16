@@ -1,0 +1,218 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formattedDate = new Intl.DateTimeFormat('pt-BR', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+}).format(post.data.pubDate);
+
+const canonicalUrl = `https://agilacessibilidade.com.br/${post.id}/`;
+const ogImageUrl = post.data.image
+  ? `https://agilacessibilidade.com.br${post.data.image}`
+  : 'https://agilacessibilidade.com.br/images/logo-agil-acessibilidade.webp';
+
+const articleSchema = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${canonicalUrl}#article`,
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: post.data.pubDate.toISOString(),
+    dateModified: (post.data.updatedDate || post.data.pubDate).toISOString(),
+    author: {
+      '@type': 'Person',
+      name: post.data.author,
+    },
+    publisher: { '@id': 'https://agilacessibilidade.com.br/#organization' },
+    mainEntityOfPage: { '@id': canonicalUrl },
+    image: ogImageUrl,
+    inLanguage: 'pt-BR',
+  },
+];
+---
+
+<BaseLayout
+  title={`${post.data.title} - Ágil Acessibilidade`}
+  description={post.data.description}
+  canonical={canonicalUrl}
+  ogTitle={`${post.data.title} - Ágil Acessibilidade`}
+  ogDescription={post.data.description}
+  ogImage={ogImageUrl}
+  ogType="article"
+  schemaGraph={articleSchema}
+  dataPrefix="single_blog_post"
+>
+  <div class="post-container">
+    <article class="single-post-article">
+      <div class="hero-section-post">
+        <header class="entry-header">
+          <h1 class="page-title">{post.data.title}</h1>
+          <div class="page-description">
+            <p>{post.data.description}</p>
+          </div>
+          <ul class="entry-meta">
+            <li class="meta-author">
+              <a href="/blog/" rel="author">{post.data.author}</a>
+            </li>
+            <li class="meta-date">
+              <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
+            </li>
+            <li class="meta-categories">
+              <a href="/blog/">{post.data.category}</a>
+            </li>
+          </ul>
+        </header>
+      </div>
+
+      {post.data.image && (
+        <figure class="post-featured-image">
+          <img
+            src={post.data.image}
+            alt={post.data.imageAlt || post.data.title}
+            width="1536"
+            height="1024"
+            decoding="async"
+          />
+        </figure>
+      )}
+
+      <div class="entry-content">
+        <Content />
+      </div>
+
+      <div class="post-back-link">
+        <a href="/blog/">← Voltar para o Blog</a>
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .post-container {
+    max-width: var(--theme-narrow-container-max-width);
+    margin: 0 auto;
+    padding: 50px 20px 70px 20px;
+  }
+
+  .hero-section-post {
+    margin-bottom: 30px;
+  }
+
+  .page-title {
+    font-family: var(--theme-heading-font);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--theme-palette-color-4);
+    margin-bottom: 14px;
+  }
+
+  .page-description {
+    color: var(--eb-global-text-color);
+    font-size: 16px;
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+
+  .page-description p {
+    margin: 0;
+  }
+
+  .entry-meta {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--theme-palette-color-3);
+  }
+
+  .entry-meta li:not(:last-child)::after {
+    content: '/';
+    margin-left: 8px;
+    color: #9aa7b2;
+  }
+
+  .entry-meta a {
+    color: var(--theme-palette-color-1);
+  }
+
+  .entry-meta a:hover {
+    color: var(--theme-palette-color-2);
+  }
+
+  .post-featured-image {
+    margin: 0 0 32px 0;
+  }
+
+  .post-featured-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+
+  .entry-content {
+    color: #284352;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .entry-content :global(h2) {
+    font-size: 24px;
+    margin: 1.6em 0 0.7em 0;
+    color: var(--theme-palette-color-4);
+  }
+
+  .entry-content :global(h3) {
+    font-size: 20px;
+    margin: 1.4em 0 0.6em 0;
+    color: var(--theme-palette-color-4);
+  }
+
+  .entry-content :global(p) {
+    margin-bottom: 1.25em;
+  }
+
+  .entry-content :global(ul),
+  .entry-content :global(ol) {
+    margin: 0 0 1.4em 1.5em;
+    padding: 0;
+  }
+
+  .entry-content :global(li) {
+    margin-bottom: 0.5em;
+  }
+
+  .post-back-link {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--theme-palette-color-5);
+  }
+
+  .post-back-link a {
+    font-weight: 600;
+    color: var(--theme-palette-color-1);
+  }
+
+  .post-back-link a:hover {
+    color: var(--theme-palette-color-2);
+  }
+</style>

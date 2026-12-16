@@ -1,0 +1,293 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const INITIAL_COUNT = 6;
+
+function truncateWords(text: string, count = 20): string {
+  const words = text.trim().split(/\s+/);
+  if (words.length <= count) return text;
+  return words.slice(0, count).join(' ') + '....';
+}
+---
+
+<BaseLayout
+  title="Blog - Ágil Acessibilidade"
+  description="Artigos, dicas e guias sobre acessibilidade, mobilidade, normas ABNT e transporte adaptado para cadeirantes."
+  canonical="https://agilacessibilidade.com.br/blog/"
+  dataPrefix="blog"
+>
+  <section class="blog-section">
+    <div class="blog-container">
+      <h1 class="sr-only">Blog Ágil Acessibilidade</h1>
+
+      <div class="eb-post-grid-posts-wrapper" id="blog-grid">
+        {posts.map((post, index) => (
+          <article
+            class={`ebpg-grid-post ${index >= INITIAL_COUNT ? 'is-hidden-card' : ''}`}
+            data-card-index={index}
+          >
+            <div class="ebpg-grid-post-holder">
+              {post.data.image && (
+                <div class="ebpg-entry-media">
+                  <div class="ebpg-entry-thumbnail">
+                    <a class="ebpg-post-link-wrapper" href={`/${post.id}/`} aria-label={post.data.title}>
+                      <img
+                        loading={index < 3 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        src={post.data.image}
+                        alt={post.data.imageAlt || post.data.title}
+                        width="1536"
+                        height="1024"
+                      />
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              <div class="ebpg-entry-wrapper">
+                <header class="ebpg-entry-header">
+                  <h6 class="ebpg-entry-title">
+                    <a href={`/${post.id}/`} title={post.data.title}>
+                      {post.data.title}
+                    </a>
+                  </h6>
+                </header>
+
+                <div class="ebpg-entry-meta">
+                  <span class="ebpg-posted-by">
+                    Por <a href="/blog/" rel="author">{post.data.author}</a>
+                  </span>
+                </div>
+
+                <div class="ebpg-entry-content">
+                  <div class="ebpg-grid-post-excerpt">
+                    <p>{truncateWords(post.data.description, 20)}</p>
+                  </div>
+                  <div class="ebpg-readmore-btn">
+                    <a href={`/${post.id}/`}>
+                      <svg class="eb-button-icon" viewBox="0 0 448 512" aria-hidden="true">
+                        <path
+                          fill="currentColor"
+                          d="M423.9 255.8L411 413.1c-3.3 40.7-63.9 35.1-60.6-4.9l10-122.5-41.1 2.3c10.1 20.7 15.8 43.9 15.8 68.5 0 41.2-16.1 78.7-42.3 106.5l-39.3-39.3c57.9-63.7 13.1-167.2-74-167.2-25.9 0-49.5 9.9-67.2 26L73 243.2c22-20.7 50.1-35.1 81.4-40.2l75.3-85.7-42.6-24.8-51.6 46c-30 26.8-70.6-18.5-40.5-45.4l68-60.7c9.8-8.8 24.1-10.2 35.5-3.6 0 0 139.3 80.9 139.5 81.1 16.2 10.1 20.7 36 6.1 52.6L285.7 229l106.1-5.9c18.5-1.1 33.6 14.4 32.1 32.7zm-64.9-154c28.1 0 50.9-22.8 50.9-50.9C409.9 22.8 387.1 0 359 0c-28.1 0-50.9 22.8-50.9 50.9 0 28.1 22.8 50.9 50.9 50.9zM179.6 456.5c-80.6 0-127.4-90.6-82.7-156.1l-39.7-39.7C36.4 287 24 320.3 24 356.4c0 130.7 150.7 201.4 251.4 122.5l-39.7-39.7c-16 10.9-35.3 17.3-56.1 17.3z"
+                        />
+                      </svg>
+                      Saiba mais…
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {posts.length > INITIAL_COUNT && (
+        <div class="ebpg-pagination" id="pagination-wrap">
+          <button type="button" id="load-more-btn">Carregar mais...</button>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .blog-section {
+    padding: 70px 20px;
+  }
+
+  .blog-container {
+    max-width: 1170px;
+    margin: 0 auto;
+  }
+
+  .eb-post-grid-posts-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 10px;
+  }
+
+  .ebpg-grid-post.is-hidden-card {
+    display: none;
+  }
+
+  .ebpg-grid-post-holder {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 12px 18px -6px rgba(34, 56, 101, 0.04);
+    padding: 12px;
+  }
+
+  .ebpg-entry-thumbnail {
+    position: relative;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .ebpg-entry-thumbnail a {
+    display: block;
+    position: relative;
+  }
+
+  .ebpg-entry-thumbnail a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0);
+    transition: background-color 0.3s ease;
+  }
+
+  .ebpg-entry-thumbnail a:hover::after {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  .ebpg-entry-thumbnail img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ebpg-entry-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .ebpg-entry-title {
+    text-align: left;
+    font-size: 18px;
+    line-height: 1.35;
+    margin: 0 0 10px 0;
+  }
+
+  .ebpg-entry-title a {
+    color: var(--eb-global-heading-color);
+  }
+
+  .ebpg-entry-title a:hover {
+    color: var(--eb-global-link-color);
+  }
+
+  .ebpg-entry-meta {
+    margin-bottom: 10px;
+  }
+
+  .ebpg-posted-by,
+  .ebpg-posted-by a {
+    color: var(--eb-global-secondary-color);
+    font-size: 13px;
+  }
+
+  .ebpg-posted-by a:hover {
+    color: var(--eb-global-primary-color);
+  }
+
+  .ebpg-entry-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .ebpg-grid-post-excerpt p {
+    color: var(--eb-global-text-color);
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 10px 0;
+  }
+
+  .ebpg-readmore-btn {
+    text-align: left;
+    margin-bottom: 10px;
+  }
+
+  .ebpg-readmore-btn a {
+    display: inline-flex;
+    align-items: center;
+    color: var(--eb-global-tertiary-color);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .ebpg-readmore-btn a:hover {
+    color: var(--eb-global-secondary-color);
+  }
+
+  .eb-button-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+
+  .ebpg-pagination {
+    text-align: center;
+    margin-top: 28px;
+  }
+
+  .ebpg-pagination button {
+    color: var(--eb-global-button-text-color);
+    background-color: var(--eb-global-button-background-color);
+    padding: 8px 18px;
+    font-size: 14px;
+    font-family: inherit;
+    border: 1px solid #c3c3c3;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .ebpg-pagination button:hover {
+    background-color: var(--eb-global-tertiary-color);
+  }
+
+  @media (max-width: 1024px) {
+    .eb-post-grid-posts-wrapper {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .eb-post-grid-posts-wrapper {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('load-more-btn');
+    const wrap = document.getElementById('pagination-wrap');
+    if (!btn) return;
+
+    const BATCH = 6;
+    btn.addEventListener('click', () => {
+      const hidden = Array.from(document.querySelectorAll('.ebpg-grid-post.is-hidden-card'));
+      hidden.slice(0, BATCH).forEach((el) => el.classList.remove('is-hidden-card'));
+      if (hidden.length <= BATCH && wrap) {
+        wrap.style.display = 'none';
+      }
+    });
+  })();
+</script>
